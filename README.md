@@ -45,10 +45,33 @@ Default password: `9858`
 ## Cross-device sync (optional)
 
 LocalStorage is per-device, so by default your planner does not sync between
-phone and laptop. To enable sync, deploy the included sync server and connect
-the app to it.
+phone and laptop. To enable sync, connect the app to a backend and enter a
+**sync passphrase** (different from the app password `9858`). The passphrase
+becomes your account key; the full planner state syncs last-write-wins.
 
-### 1. Deploy the sync server (free, one click)
+Two backends are supported — pick one in **🔄 → Sync settings**:
+
+### Option A — GitHub (no extra account, recommended)
+
+Uses your existing GitHub login. The payload is **AES-GCM encrypted in the
+browser** before it leaves your device, so GitHub only ever stores ciphertext
+in a private repo you control. The app needs a fine-grained PAT with
+`contents: read+write` on that repo.
+
+1. Create a **private** repo for the sync blobs (or reuse the one already made
+   for this project: `astralgenixx/phd-planner-sync-data`).
+2. Create a fine-grained PAT at github.com/settings/tokens with
+   **Repository access** = that repo and **Contents: Read and write**.
+3. In the app: **🔄 → Sync settings** → backend **GitHub** → paste the repo
+   name (e.g. `astralgenixx/phd-planner-sync-data`) and the PAT → enter your
+   **sync passphrase** → Enable sync → Save.
+4. Repeat on every device with the **same passphrase**.
+
+The PAT is stored on the device **sealed with your passphrase-derived key**
+(not in cleartext). The repo only ever holds encrypted blobs keyed by
+`sha256(passphrase)`.
+
+### Option B — Your own server (self-hosted)
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/astralgenixx/phd-daily-planner)
 
@@ -59,22 +82,18 @@ root). You'll get a URL like `https://phd-planner-sync.onrender.com`.
 > Prefer another host? The server is plain Node — see
 > [`server/README.md`](server/README.md) for Railway / Fly.io / VPS options.
 
-### 2. Connect the app
+Then in the app: **🔄 → Sync settings** → backend **My own server** → paste the
+server URL → enter your **sync passphrase** → Enable sync → Save.
 
-1. In the app, click **🔄** in the sidebar footer → **Sync settings**
-2. Paste the server URL (from step 1)
-3. Enter a **private sync passphrase** — this is *different* from the app
-   password (9858) and becomes your account key. Use the same passphrase on
-   every device you want to sync.
-4. Toggle **Enable sync** → Save
+### How sync works
 
-Your full planner state now syncs last-write-wins across every device using
-that passphrase. Changes push automatically (debounced) and pull every 15s.
-
-**Privacy:** the server stores only an opaque `sha256(passphrase)`-keyed blob
-and never sees your passphrase or data in cleartext. See
-[`server/README.md`](server/README.md) to lock the server to a single account
-or self-host privately.
+- Your **sync passphrase** (not `9858`) is the account key: `key = sha256(passphrase)`.
+- For the self-hosted server, `key` is sent as the `X-Planner-Key` header and
+  used as the server-side file name.
+- For GitHub, `key` is also the AES-256 key: the payload is encrypted before
+  upload, so the repo never sees cleartext.
+- Changes push automatically (debounced ~800ms) and pull every 15s.
+- Use the **same passphrase on every device** you want to keep in sync.
 
 ## Tech Stack
 
