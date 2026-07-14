@@ -1,0 +1,105 @@
+/* Experiments */
+.experiments-view { max-width: 1200px; }
+
+.experiment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.experiment-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border-top: 3px solid var(--exp-color, var(--accent));
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.experiment-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.experiment-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.experiment-emoji { font-size: 2rem; }
+.experiment-card-header h3 { font-size: 1.1rem; color: var(--text-primary); }
+.experiment-fullname { font-size: 0.8rem; color: var(--text-muted); display: block; }
+
+.custom-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  margin-top: 0.25rem;
+}
+
+.experiment-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.experiment-meta {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.experiment-details { margin-bottom: 1rem; }
+
+.experiment-details summary {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0.5rem 0;
+}
+
+.experiment-steps {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.experiment-steps li {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 0.2rem 0;
+}
+
+.experiment-tips {
+  background: var(--accent-light);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+
+.experiment-tips strong { color: var(--accent); display: block; margin-bottom: 0.35rem; }
+
+.experiment-tips ul {
+  list-style: disc;
+  padding-left: 1rem;
+  color: var(--text-secondary);
+}
+
+.experiment-tips li { padding: 0.15rem 0; }
+
+.experiment-card .btn { margin-top: 0.5rem; }

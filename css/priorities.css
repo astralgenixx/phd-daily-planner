@@ -1,0 +1,107 @@
+/* Priorities */
+.priorities-view { max-width: 800px; }
+
+.priority-count { font-size: 0.85rem; color: var(--text-muted); }
+
+.priority-add-card { margin-bottom: 1rem; }
+
+.priority-form {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.priority-form input[type="text"] {
+  flex: 1;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.priority-form input:focus { border-color: var(--accent); }
+
+.priority-form select {
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-width: 120px;
+}
+
+.priority-filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter-btn {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover { background: var(--bg-tertiary); }
+.filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.priority-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.priority-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: all var(--transition);
+}
+
+.priority-item:hover { border-color: var(--accent); }
+.priority-item.completed { opacity: 0.6; }
+.priority-item.completed .priority-text { text-decoration: line-through; }
+.priority-item.dragging { opacity: 0.4; transform: scale(0.98); }
+
+.drag-handle {
+  cursor: grab;
+  color: var(--text-muted);
+  font-size: 1rem;
+  user-select: none;
+}
+
+.priority-check {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  padding: 0;
+}
+
+.priority-text {
+  flex: 1;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.priority-delete {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+}
+
+.priority-delete:hover { background: var(--danger); color: #fff; }

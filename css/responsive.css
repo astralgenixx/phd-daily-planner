@@ -1,0 +1,74 @@
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .app { grid-template-columns: 1fr; }
+
+  .sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    width: 280px;
+    z-index: 200;
+    transition: left 0.3s ease;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.open { left: 0; }
+
+  .sidebar.open ~ .sidebar-overlay { display: block; }
+
+  .mobile-header { display: flex; }
+
+  .main-content {
+    padding: 1rem;
+    max-height: calc(100vh - var(--header-height));
+    padding-top: calc(var(--header-height) + 1rem);
+  }
+
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .experiment-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .quick-links { grid-template-columns: 1fr; }
+
+  .priority-form { flex-wrap: wrap; }
+  .priority-form input[type="text"] { width: 100%; }
+
+  .ts-table { font-size: 0.8rem; }
+  .ts-table th, .ts-table td { padding: 0.5rem 0.65rem; }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat-card { padding: 1rem; }
+  .dashboard-header h1 { font-size: 1.4rem; }
+  .card-header h2 { font-size: 1rem; }
+
+  .priority-filters { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.5rem; }
+  .ts-type-filters { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.5rem; }
+
+  .event-item { flex-wrap: wrap; gap: 0.5rem; }
+  .timeline-meta { flex-wrap: wrap; gap: 0.5rem; }
+
+  .modal-content { width: 95%; max-height: 85vh; }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+  .main-content { padding: 2.5rem 3rem; }
+  .experiment-grid { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+}
+
+/* Touch device optimizations */
+@media (hover: none) {
+  .priority-item:hover { border-color: var(--border); }
+  .experiment-card:hover { transform: none; }
+  .timeline-card:hover { transform: none; }
+}
+
+/* Print styles */
+@media print {
+  .sidebar, .mobile-header, .theme-toggle, .logout-btn, .btn { display: none !important; }
+  .app { grid-template-columns: 1fr; }
+  .main-content { max-height: none; padding: 0; }
+  body { background: #fff; color: #000; }
+}

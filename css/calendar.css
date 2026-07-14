@@ -1,0 +1,32 @@
+/* Calendar */
+.calendar-view { max-width: 1100px; }
+.calendar-view .card-header { margin-bottom: 1.5rem; }
+
+#fullcalendar {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+}
+
+.fc {
+  --fc-border-color: var(--border);
+  --fc-button-bg-color: var(--accent);
+  --fc-button-border-color: var(--accent);
+  --fc-button-hover-bg-color: var(--accent-hover);
+  --fc-button-hover-border-color: var(--accent-hover);
+  --fc-today-bg-color: var(--accent-light);
+  --fc-page-bg-color: var(--bg-secondary);
+  --fc-neutral-bg-color: var(--bg-tertiary);
+  font-family: inherit;
+}
+
+.fc .fc-toolbar-title { font-size: 1.2rem; color: var(--text-primary); }
+.fc .fc-button { border-radius: var(--radius); font-weight: 600; font-size: 0.85rem; }
+.fc .fc-button-active { background: var(--accent-hover) !important; }
+.fc .fc-daygrid-day-number { color: var(--text-primary); padding: 0.5rem; }
+.fc .fc-col-header-cell-cushion { color: var(--text-secondary); padding: 0.75rem 0; font-weight: 600; }
+.fc .fc-event { border-radius: 4px; padding: 2px 6px; font-size: 0.8rem; cursor: pointer; }
+.fc .fc-daygrid-day.fc-day-today { background: var(--accent-light) !important; }
+.fc .fc-scrollgrid { border-color: var(--border); }
+.fc td, .fc th { border-color: var(--border) !important; }

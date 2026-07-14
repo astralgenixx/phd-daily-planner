@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhD Daily Planner</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/experiments.css">
+  <link rel="stylesheet" href="css/experiment-types.css">
+  <link rel="stylesheet" href="css/priorities.css">
+  <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/troubleshooting.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- FullCalendar 6.x CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+  <!-- Day.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/plugin/relativeTime.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/plugin/isBetween.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/plugin/isSameOrBefore.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/plugin/isSameOrAfter.js"></script>
+  <script>
+    dayjs.extend(window.dayjs_plugin_relativeTime);
+    dayjs.extend(window.dayjs_plugin_isBetween);
+    dayjs.extend(window.dayjs_plugin_isSameOrBefore);
+    dayjs.extend(window.dayjs_plugin_isSameOrAfter);
+  </script>
+</head>
+<body>
+  <!-- PASSWORD GATE -->
+  <div id="auth-gate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-icon">🔬</div>
+      <h1>PhD Daily Planner</h1>
+      <p>Enter password to continue</p>
+      <form id="auth-form">
+        <input type="password" id="auth-password" placeholder="Password" autocomplete="off" required>
+        <button type="submit" class="btn btn-primary">Unlock</button>
+        <p id="auth-error" class="auth-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="app" class="app hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">🔬</span>
+        <h2>PhD Planner</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="#calendar" class="nav-item" data-view="calendar">
+          <span class="nav-icon">📅</span> Calendar
+        </a>
+        <a href="#experiments" class="nav-item" data-view="experiments">
+          <span class="nav-icon">🧪</span> Experiments
+        </a>
+        <a href="#priorities" class="nav-item" data-view="priorities">
+          <span class="nav-icon">✅</span> Priorities
+        </a>
+        <a href="#timeline" class="nav-item" data-view="timeline">
+          <span class="nav-icon">⏱️</span> Timeline
+        </a>
+        <a href="#troubleshooting" class="nav-item" data-view="troubleshooting">
+          <span class="nav-icon">🔧</span> Troubleshooting
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="theme-toggle" class="theme-toggle" title="Toggle theme">🌙</button>
+        <button id="logout-btn" class="logout-btn" title="Lock">🔒</button>
+        <span class="sidebar-version">v1.0</span>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Mobile header -->
+    <header id="mobile-header" class="mobile-header">
+      <button id="menu-toggle" class="menu-toggle">☰</button>
+      <h1>PhD Planner</h1>
+      <button id="mobile-theme-toggle" class="theme-toggle">🌙</button>
+    </header>
+
+    <!-- Main content area -->
+    <main id="main-content" class="main-content">
+      <!-- Views injected here by router -->
+    </main>
+  </div>
+
+  <!-- JS (order matters: libs + modules + views + orchestrator) -->
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/experiment-types.js"></script>
+  <script src="js/experiment-types-ui.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/calendar.js"></script>
+  <script src="js/views/experiments.js"></script>
+  <script src="js/views/priorities.js"></script>
+  <script src="js/views/timeline.js"></script>
+  <script src="js/views/troubleshooting.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
