@@ -312,3 +312,31 @@
 }
 
 .form-actions .btn { width: auto; flex: 1; }
+
+/* Sync settings modal */
+.sync-settings { max-width: 460px; }
+.sync-note {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+.sync-note strong { color: var(--text-primary); }
+.switch-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.5rem 0 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.switch-field input { width: auto; transform: scale(1.2); }
+.sync-status {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  min-height: 1.2rem;
+  margin: 0.75rem 0 0;
+}

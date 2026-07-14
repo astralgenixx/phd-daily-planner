@@ -4,3 +4,9 @@ Thumbs.db
 *~
 .vscode/
 .idea/
+
+# Sync server (Node)
+server/node_modules/
+server/data/
+*.log
+.env

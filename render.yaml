@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: phd-planner-sync
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: server
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      - key: PORT
+        value: 3000
+      - key: ALLOWED_ORIGIN
+        value: https://astralgenixx.github.io
+      # Optional: lock the server to a single account key.
+      # Generate one with:
+      #   node -e "console.log(require('crypto').createHash('sha256').update('YOUR_PASSPHRASE:phd-planner-sync-v1').digest('hex'))"
+      # - key: REQUIRED_KEY
+      #   sync: false
+      #   value: <paste the hex key here>

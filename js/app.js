@@ -37,6 +37,15 @@ const App = {
     if (logoutBtn) {
       logoutBtn.addEventListener('click', () => Auth.logout());
     }
+
+    // Sync settings
+    const syncBtn = document.getElementById('sync-btn');
+    if (syncBtn) {
+      syncBtn.addEventListener('click', () => Sync.openSettings());
+    }
+
+    // Start cross-device sync (no-op unless enabled in settings)
+    Sync.init();
   }
 };
 
